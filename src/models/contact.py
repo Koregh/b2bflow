@@ -13,7 +13,7 @@ class Contact(BaseModel):
         digits = re.sub(r"\D", "", value)
         if not digits:
             raise ValueError("Phone number contains no digits.")
-      # Attach Brazil country code if missing (10 to 11 digit local numbers), this code is used in Brazilian scenario
+        # Add Brazil's country code when missing (10 or 11 digit local numbers)
         if len(digits) in (10, 11):
             digits = "55" + digits
         return digits

@@ -43,6 +43,12 @@ class ZAPIClient:
         return send_fn(phone, message)
 
     def _post(self, phone: str, message: str) -> bool:
+        if not phone or not phone.strip():
+            raise ValueError("phone must not be empty.")
+        if not message or not message.strip():
+            raise ValueError("message must not be empty.")
+
+
         url = f"{self._base_url}/send-text"
         payload = {"phone": phone, "message": message}
 
